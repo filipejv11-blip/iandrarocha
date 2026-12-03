@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
-import { buildLegalServiceJsonLd, SITE_CONFIG } from "@/lib/site-config";
+import { SITE_CONFIG } from "@/lib/site-config";
 import "./globals.css";
 
 const inter = Inter({
@@ -29,16 +29,10 @@ export const metadata: Metadata = {
     description: SITE_CONFIG.description,
     images: [
       {
-        url: "/foto-citacao.png",
-        width: 1080,
-        height: 1350,
-        alt: "Iandra Diniz Rocha — Advocacia e Consultoria Jurídica (OAB/PB 34.774)",
-      },
-      {
-        url: "/logo.png",
-        width: 500,
-        height: 500,
-        alt: "Logotipo Iandra Rocha Advocacia e Consultoria Jurídica",
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Iandra Diniz Rocha — Advocacia ética e contemporânea (OAB/PB 34.774)",
       },
     ],
   },
@@ -46,7 +40,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_CONFIG.name,
     description: SITE_CONFIG.description,
-    images: ["/foto-citacao.png"],
+    images: ["/og-image.png"],
   },
 };
 
@@ -55,8 +49,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const legalServiceJsonLd = buildLegalServiceJsonLd();
-
   return (
     <html
       lang="pt-BR"
@@ -66,12 +58,6 @@ export default function RootLayout({
         className="font-sans bg-[#F3F1ED] text-[#1E1E1E] antialiased"
         suppressHydrationWarning
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(legalServiceJsonLd),
-          }}
-        />
         {children}
       </body>
     </html>

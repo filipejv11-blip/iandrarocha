@@ -12,7 +12,7 @@ export default function WhatsAppFloat() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Conversar pelo WhatsApp"
-        className="group relative flex items-center gap-0 md:hover:gap-3 md:focus-visible:gap-3 bg-[#1E1E1E] text-[#F3F1ED] hover:bg-[#6F1511] focus-visible:bg-[#6F1511] border border-white/15 p-3.5 md:px-4 md:py-3.5 rounded-full shadow-lg shadow-black/20 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1511]"
+        className="group relative flex items-center justify-center min-w-[44px] min-h-[44px] gap-0 md:hover:gap-3 md:focus-visible:gap-3 bg-[#1E1E1E] text-[#F3F1ED] hover:bg-[#6F1511] focus-visible:bg-[#6F1511] border border-white/15 p-3.5 md:px-4 md:py-3.5 rounded-full shadow-lg shadow-black/20 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1511]"
       >
         {/* Pulso discreto desativado automaticamente com prefers-reduced-motion */}
         <span

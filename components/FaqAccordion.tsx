@@ -31,7 +31,7 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleItem(item.id)}
-                className="w-full py-5 text-left flex items-center justify-between gap-4 text-[#1E1E1E] hover:text-[#6F1511] transition-colors rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1511] cursor-pointer"
+                className="w-full min-h-[44px] py-5 text-left flex items-center justify-between gap-4 text-[#1E1E1E] hover:text-[#6F1511] transition-colors rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1511] cursor-pointer"
               >
                 <span className="font-serif text-lg md:text-[1.3rem] font-bold leading-snug">
                   {item.question}

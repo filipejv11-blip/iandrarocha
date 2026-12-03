@@ -10,7 +10,7 @@ import {
   PRACTICE_AREAS,
   SITE_CONFIG,
   WHATSAPP_FLOAT_MESSAGE,
-} from "./site-config";
+} from "./site-config.ts";
 
 test("buildWhatsAppUrl encodes Portuguese messages with encodeURIComponent", () => {
   const url = buildWhatsAppUrl(WHATSAPP_FLOAT_MESSAGE);

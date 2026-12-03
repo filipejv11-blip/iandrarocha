@@ -3,7 +3,6 @@ export const SITE_CONFIG = {
   shortName: "Iandra Rocha Advocacia",
   lawyerName: "Iandra Diniz Rocha",
   oab: "OAB/PB 34.774",
-  // TODO: Confirmar se o domínio definitivo permanecerá https://www.iandrarocha.adv.br
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.iandrarocha.adv.br",
   description:
     "Advocacia ética e contemporânea em Direito de Família, Civil, Consumidor, Previdenciário, Trabalhista e Consultoria Jurídica. Atendimento em João Pessoa e online para todo o Brasil.",
@@ -39,6 +38,7 @@ export function buildContactFormMessage(data: {
 export interface PracticeArea {
   number: string;
   title: string;
+  subtitle?: string;
   description: string;
   ctaLabel: string;
   whatsappMessage: string;
@@ -51,8 +51,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     number: "01",
     title: "Direito de Família",
     description:
-      "Divórcio, guarda, pensão alimentícia, inventário e partilha de bens. Suporte jurídico com empatia, discrição e firmeza nos momentos mais delicados da vida.",
-    ctaLabel: "Tirar dúvida sobre divórcio e guarda",
+      "Divórcio, guarda, pensão alimentícia, inventário e partilha de bens, com orientação próxima e discreta para decisões familiares.",
+    ctaLabel: "Dúvidas sobre divórcio e guarda",
     whatsappMessage:
       "Olá, Dra. Iandra. Vim pelo site e gostaria de tirar uma dúvida sobre Direito de Família (divórcio, guarda ou inventário).",
     iconKey: "user",
@@ -61,18 +61,18 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     number: "02",
     title: "Direito Civil",
     description:
-      "Contratos, responsabilidade civil, cobranças e indenizações. Proteção dos seus direitos com estratégia.",
-    ctaLabel: "Falar sobre um contrato ou indenização",
+      "Obrigações civis, cobranças, responsabilidade civil e ações indenizatórias para defender seus direitos e seu patrimônio.",
+    ctaLabel: "Falar sobre direito civil",
     whatsappMessage:
-      "Olá, Dra. Iandra. Vim pelo site e gostaria de conversar sobre uma questão de Direito Civil (contrato ou indenização).",
+      "Olá, Dra. Iandra. Vim pelo site e gostaria de conversar sobre uma questão de Direito Civil.",
     iconKey: "scale",
   },
   {
     number: "03",
     title: "Direito do Consumidor",
     description:
-      "Defesa em relações de consumo, negativação indevida e danos morais contra empresas.",
-    ctaLabel: "Perguntar sobre cobrança ou negativação indevida",
+      "Defesa contra cobranças abusivas, negativação indevida, falhas na prestação de serviços e pedidos de reparação civil.",
+    ctaLabel: "Tratar de cobrança ou negativação",
     whatsappMessage:
       "Olá, Dra. Iandra. Vim pelo site e gostaria de esclarecer uma dúvida sobre Direito do Consumidor (cobrança ou negativação indevida).",
     iconKey: "shield",
@@ -81,7 +81,7 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     number: "04",
     title: "Direito Previdenciário",
     description:
-      "Aposentadorias, benefícios por incapacidade e acompanhamento administrativo ou judicial. Orientação sobre benefícios e revisões do INSS.",
+      "Requerimento e revisão de aposentadorias, pensões e benefícios por incapacidade no INSS, na via administrativa ou judicial.",
     ctaLabel: "Esclarecer dúvida sobre INSS",
     whatsappMessage:
       "Olá, Dra. Iandra. Vim pelo site e gostaria de esclarecer uma dúvida sobre Direito Previdenciário e INSS.",
@@ -91,8 +91,8 @@ export const PRACTICE_AREAS: PracticeArea[] = [
     number: "05",
     title: "Direito Trabalhista",
     description:
-      "Orientação e atuação em questões da relação de trabalho: verbas rescisórias, horas extras, vínculo empregatício, assédio e demais direitos do trabalhador. Análise individual de cada situação, com clareza e responsabilidade.",
-    ctaLabel: "Tirar dúvida sobre direitos trabalhistas",
+      "Atuação em verbas rescisórias, horas extras, reconhecimento de vínculo e situações de assédio na relação de trabalho.",
+    ctaLabel: "Consultar sobre direito trabalhista",
     whatsappMessage:
       "Olá, Dra. Iandra. Vim pelo site e gostaria de tirar uma dúvida sobre Direito Trabalhista.",
     iconKey: "briefcase",
@@ -100,23 +100,20 @@ export const PRACTICE_AREAS: PracticeArea[] = [
   {
     number: "06",
     title: "Consultoria Jurídica",
+    subtitle: "Contínua · PF e PJ",
     description:
-      "Orientação preventiva para pessoas físicas e jurídicas. Análise de contratos e acompanhamento contínuo.",
-    ctaLabel: "Pedir análise de contrato",
+      "Assessoria jurídica recorrente para pessoas físicas e empresas, com orientação preventiva no dia a dia e apoio em decisões.",
+    ctaLabel: "Solicitar assessoria contínua",
     whatsappMessage:
-      "Olá, Dra. Iandra. Vim pelo site e gostaria de solicitar informações sobre análise de contrato e consultoria jurídica.",
+      "Olá, Dra. Iandra. Vim pelo site e gostaria de informações sobre consultoria jurídica contínua para pessoa física ou empresa.",
     iconKey: "book",
     highlighted: true,
   },
 ];
 
 export const CONTACT_SUBJECT_OPTIONS: string[] = [
-  "Direito de Família",
-  "Direito Civil",
-  "Direito do Consumidor",
-  "Direito Previdenciário",
-  "Direito Trabalhista",
-  "Consultoria Jurídica e Contratos",
+  ...PRACTICE_AREAS.map((area) => area.title),
+  "Análise e Revisão de Contratos",
   "Outro assunto",
 ];
 
@@ -137,7 +134,7 @@ export const FIRST_ATTENDANCE_STEPS: FirstStepItem[] = [
     step: "02",
     title: "Análise inicial do caso",
     description:
-      "Agendamos uma conversa online ou presencial para compreender os fatos, ouvir suas dúvidas e verificar os documentos disponíveis.",
+      "Agendamos uma conversa para ouvir o relato completo, esclarecer dúvidas iniciais e conferir os documentos disponíveis.",
   },
   {
     step: "03",
@@ -155,16 +152,16 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    id: "atendimento-online",
-    question: "Como funciona o atendimento online?",
+    id: "atendimento-online-nacional",
+    question: "Como funciona o atendimento online no Brasil e no exterior?",
     answer:
-      "O atendimento online ocorre por videochamada agendada previamente, com envio digital de documentos e acompanhamento das informações do processo à distância. Ele segue os mesmos critérios de atenção, transparência e sigilo do atendimento presencial.",
+      "Embora a sede fique em João Pessoa (PB), o processo judicial eletrônico e as videochamadas agendadas permitem atender clientes em todo o Brasil e brasileiros residentes no exterior. O envio de documentos e o acompanhamento ocorrem de forma digital, com a mesma atenção e sigilo do atendimento presencial.",
   },
   {
     id: "documentos-necessarios",
     question: "Quais documentos devo separar para a primeira conversa?",
     answer:
-      "Em geral, um documento de identificação e os registros relacionados à situação já ajudam na compreensão inicial — como contratos, comprovantes, notificações, carteira de trabalho, extratos ou decisões anteriores. Caso ainda não tenha tudo reunido, orientamos durante o atendimento o que será necessário.",
+      "Em geral, um documento de identificação e os registros relacionados à situação já ajudam na compreensão inicial, como contratos, comprovantes, notificações, carteira de trabalho, extratos ou decisões anteriores. Caso ainda não tenha tudo reunido, orientamos durante o atendimento o que será necessário.",
   },
   {
     id: "sigilo-profissional",
@@ -178,12 +175,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer:
       "No primeiro contato, você apresenta um resumo da demanda para definirmos o melhor formato de atendimento. Na conversa inicial, analisamos a situação com calma e esclarecemos eventuais dúvidas sobre consulta, proposta de honorários e possibilidades de atuação, sempre em conformidade com a tabela da OAB.",
   },
-  {
-    id: "atuacao-outros-estados",
-    question: "É possível receber atendimento estando fora da Paraíba?",
-    answer:
-      "Sim. Embora a sede fique em João Pessoa (PB), o processo judicial eletrônico e as reuniões por videochamada permitem atender clientes em todo o Brasil e brasileiros residentes no exterior.",
-  },
 ];
 
 export function buildLegalServiceJsonLd() {
@@ -194,7 +185,7 @@ export function buildLegalServiceJsonLd() {
     description: SITE_CONFIG.description,
     url: SITE_CONFIG.url,
     telephone: SITE_CONFIG.phoneSchema,
-    image: `${SITE_CONFIG.url}/foto-citacao.png`,
+    image: `${SITE_CONFIG.url}/foto-citacao.webp`,
     logo: `${SITE_CONFIG.url}/logo.png`,
     address: {
       "@type": "PostalAddress",

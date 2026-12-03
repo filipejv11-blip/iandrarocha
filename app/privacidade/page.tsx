@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Instagram, Phone, Shield } from "lucide-react";
+import { ArrowLeft, Instagram, MapPin, Phone, Shield } from "lucide-react";
 import { buildWhatsAppUrl, SITE_CONFIG } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -16,11 +16,11 @@ export const metadata: Metadata = {
 export default function PrivacidadePage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F3F1ED] text-[#1E1E1E]">
-      <header className="bg-[#F3F1ED]/95 backdrop-blur-md border-b border-[#C7C6C7]/40 sticky top-0 z-50">
-        <div className="max-w-4xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between">
+      <header className="bg-[#F3F1ED]/95 backdrop-blur-md border-b border-[#1E1E1E]/12 sticky top-0 z-50">
+        <div className="max-w-4xl mx-auto px-6 h-16 md:h-20 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1511]"
+            className="inline-flex items-center gap-3 min-h-[44px] rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1511]"
           >
             <Image
               src="/logo.png"
@@ -36,7 +36,7 @@ export default function PrivacidadePage() {
 
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#6F1511] hover:text-[#5a110e] transition-colors rounded-lg px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1511]"
+            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-medium text-[#6F1511] hover:text-[#5a110e] transition-colors rounded-lg px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1511]"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Voltar ao site
@@ -54,9 +54,8 @@ export default function PrivacidadePage() {
           <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#1E1E1E] mb-4">
             Política de Privacidade
           </h1>
-          {/* TODO: Atualizar a data da última revisão após aprovação jurídica do texto */}
           <p className="text-sm text-[#4A4744] mb-10">
-            Última atualização: TODO — inserir data da versão revisada.
+            Última atualização: 02 de dezembro de 2026
           </p>
 
           <div className="space-y-8 text-[#32302D] text-[15px] sm:text-base leading-[1.75]">
@@ -119,12 +118,18 @@ export default function PrivacidadePage() {
               <h2 className="font-serif text-2xl font-bold text-[#1E1E1E] mb-3">
                 5. Contato do controlador
               </h2>
-              {/* TODO: Completar, se desejado, com endereço profissional completo ou inscrição societária */}
               <p className="mb-4">
                 Para dúvidas sobre esta Política de Privacidade ou solicitações
                 relacionadas à LGPD, entre em contato pelos canais abaixo:
               </p>
-              <ul className="space-y-3 text-sm md:text-base">
+              <ul className="space-y-1 text-sm md:text-base">
+                <li className="flex items-center gap-3 min-h-[44px]">
+                  <MapPin
+                    className="w-4 h-4 text-[#6F1511] shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>Localização: {SITE_CONFIG.locationDisplay}</span>
+                </li>
                 <li className="flex items-center gap-3">
                   <Phone
                     className="w-4 h-4 text-[#6F1511] shrink-0"
@@ -136,7 +141,7 @@ export default function PrivacidadePage() {
                       href={buildWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#6F1511] underline underline-offset-4 hover:text-[#5a110e]"
+                      className="inline-flex items-center min-h-[44px] text-[#6F1511] underline underline-offset-4 hover:text-[#5a110e] rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1511]"
                     >
                       {SITE_CONFIG.phoneDisplay}
                     </a>
@@ -153,7 +158,7 @@ export default function PrivacidadePage() {
                       href={SITE_CONFIG.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#6F1511] underline underline-offset-4 hover:text-[#5a110e]"
+                      className="inline-flex items-center min-h-[44px] text-[#6F1511] underline underline-offset-4 hover:text-[#5a110e] rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F1511]"
                     >
                       {SITE_CONFIG.instagramHandle}
                     </a>
@@ -165,15 +170,15 @@ export default function PrivacidadePage() {
         </article>
       </main>
 
-      <footer className="bg-[#1E1E1E] text-[#F3F1ED] py-8 px-6 border-t border-white/10">
-        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#F3F1ED]/80">
+      <footer className="bg-[#1E1E1E] text-[#F3F1ED] py-8 px-6 border-t border-white/12">
+        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#D8D4CE]">
           <p>
             &copy; {new Date().getFullYear()} {SITE_CONFIG.shortName} (
             {SITE_CONFIG.oab}).
           </p>
           <Link
             href="/"
-            className="text-[#F3F1ED] underline underline-offset-4 hover:text-[#E89B96] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3F1ED]"
+            className="inline-flex items-center min-h-[44px] px-2 text-[#FAF8F5] underline underline-offset-4 hover:text-[#F5C2BE] transition-colors rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F3F1ED]"
           >
             Voltar à página inicial
           </Link>
